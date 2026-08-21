@@ -21,14 +21,11 @@
     { "pattern": "www.daniellaley.com", "custom_domain": true }
   ],
 
-  // Lets the Worker send the contact-form email via Cloudflare's native
-  // Email Service. Requires Email Service to be enabled for the zone and
-  // "website@daniellaley.com" (or your chosen from-address) to be a
-  // verified sender — see LAUNCH.md. Safe to leave in even before that
-  // setup is done; the contact form just won't send until it's ready.
-  "send_email": [
-    { "name": "EMAIL" }
-  ],
+  // Contact-form email goes out via the Resend API (see LAUNCH.md).
+  // The RESEND_API_KEY secret is set in the Cloudflare dashboard, not here.
+  // Cloudflare Email Routing is deliberately NOT used: this zone's MX
+  // records point at Google Workspace, and enabling Email Routing would
+  // overwrite them and break incoming mail.
 
   "observability": {
     "enabled": true

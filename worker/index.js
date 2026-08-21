@@ -51,23 +51,38 @@ async function handleContact(request, env) {
   const safeEmail = escapeHtml(email).slice(0, 200);
   const safeMessage = escapeHtml(message).slice(0, 5000).replace(/\n/g, "<br>");
 
-  if (!env.EMAIL) {
-    // Email Service binding not configured yet — see LAUNCH.md
+  if (!env.RESEND_API_KEY) {
+    // Secret not set yet — see LAUNCH.md
     return json({ ok: false, error: "email_not_configured" }, 503);
   }
 
   try {
-    await env.EMAIL.send({
-      to: TO_EMAIL,
-      from: FROM_EMAIL,
-      subject: `New message from ${name} (via daniellaley.com)`,
-      reply_to: email,
-      html: `<p><strong>Name:</strong> ${safeName}</p>
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        from: `daniellaley.com <${FROM_EMAIL}>`,
+        to: [TO_EMAIL],
+        reply_to: email,
+        subject: `New message from ${name} (via daniellaley.com)`,
+        html: `<p><strong>Name:</strong> ${safeName}</p>
 <p><strong>Email:</strong> ${safeEmail}</p>
 <p><strong>Message:</strong></p>
 <p>${safeMessage}</p>`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        text: `Name: ${name}
+Email: ${email}
+
+${message}`,
+      }),
     });
+
+    if (!res.ok) {
+      console.log("resend error", res.status, await res.text());
+      return json({ ok: false, error: "send_failed" }, 502);
+    }
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: "send_failed" }, 502);
