@@ -161,7 +161,7 @@ WORK = [
                "breathe, guide the reader naturally, and create a journal that children would "
                "enjoy returning to after every adventure."),
         roles=["Editorial Design", "Layout System", "Printable Design", "Editorial Production"],
-        cover="cover", images=[("zoom", "Interior spread — letting the illustrations breathe"),
+        cover="cover", images=[("zoom", "Interior spread, letting the illustrations breathe"),
                                  ("stickers", "Companion sticker sheet")],
     ),
     dict(
@@ -171,7 +171,7 @@ WORK = [
         desc=("What started as a nearly finished 130+ page wellness planner became an exercise "
               "in finding the visual thread that could bring everything together. I refined the "
               "typography, spacing, color, illustrations and hierarchy to create more rhythm and "
-              "personality — while keeping the experience calm, cohesive and functional."),
+              "personality, while keeping the experience calm, cohesive and functional."),
         extra=None,
         roles=["Creative Direction", "Editorial Design", "Print Design &amp; Production"],
         cover="cover", images=[("interior-1", "Monthly calendar spread"),
@@ -212,7 +212,7 @@ WORK = [
         eyebrow="Portfolio · Stationery Collection", tags=["Delicate", "Natural", "Elegant"],
         meta="Wildflower-inspired stationery &amp; desk styling",
         desc=("The goal was to design a stationery collection inspired by the beauty of wild "
-              "flowers and slower, more intentional living — pieces that feel warm, feminine and "
+              "flowers and slower, more intentional living. Pieces that feel warm, feminine and "
               "enjoyable to use every day. Inspired by organic shapes, soft botanicals and muted "
               "natural tones."),
         extra=("Silvestra became one of the most well-received collections, quickly positioning "
@@ -222,7 +222,7 @@ WORK = [
                "atmosphere. This project reflects my approach to design: building cohesive visual "
                "identities that move naturally across products, interiors and storytelling."),
         roles=["Concept Development", "Product Design", "Editorial Design", "Packaging", "Photography &amp; Styling", "E-commerce Experience"],
-        cover="launch", images=[("moodboard", "Where it started — the moodboard"),
+        cover="launch", images=[("moodboard", "Where it started: the moodboard"),
                                   ("calendar", "Desk calendar, in use"),
                                   ("pouch", "Coordinating pouch")],
     ),
@@ -243,37 +243,37 @@ WORK = [
 
 FAQS = [
     ("What kind of projects do you take on?",
-     "Mostly physical, paper-based products — journals, planners, guided workbooks, stationery, "
+     "Mostly physical, paper-based products: journals, planners, guided workbooks, stationery, "
      "travel products and other editorial pieces people actually use and keep. I'm not the right "
      "fit for logo-only branding or app/web UI work; I think in pages, not screens."),
     ("What does your process actually look like?",
      "Research → concept → visual direction → design system → layout → refinement. I like "
      "understanding what a product is trying to make someone feel or do before I decide what it "
-     "should look like — the visual decisions get a lot more interesting once that's clear."),
+     "should look like. The visual decisions get a lot more interesting once that's clear."),
     ("Do you design the whole product, or just the layout?",
      "The whole thing, when it's useful to. I've designed products that also had to be "
-     "manufactured, printed, packaged, sold and used — so I think about paper stock, binding, "
+     "manufactured, printed, packaged, sold and used, so I think about paper stock, binding, "
      "writing space and shelf presence as much as I think about typography and grids."),
     ("What software do you work in?",
-     "Adobe InDesign for anything editorial, journal, planner or print — it's where I'm most at "
+     "Adobe InDesign for anything editorial, journal, planner or print. It's where I'm most at "
      "home. Illustrator and Photoshop alongside it, and Canva when a project calls for it. I also "
-     "use AI tools to research, organize and speed up the repetitive parts — never to replace the "
+     "use AI tools to research, organize and speed up the repetitive parts, never to replace the "
      "actual design thinking."),
     ("Have you worked on anything at scale before?",
-     "Yes — before working independently, I co-founded and ran a stationery and planning company "
+     "Yes. Before working independently, I co-founded and ran a stationery and planning company "
      "in Peru for about seven years. We built a community of more than 50,000 customers around "
      "our planners and journals, with physical retail locations alongside the online store. It's "
      "where I learned that a page has to survive contact with a real person, not just look good "
      "in a mockup."),
     ("Do you work with people remotely?",
-     "All the time — my family and I live and work across time zones as a matter of course, so "
+     "All the time. My family and I live and work across time zones as a matter of course, so "
      "remote collaboration isn't a workaround for me, it's just how I work."),
-    ("I have a half-finished product that needs a second pair of eyes — is that something you do?",
+    ("I have a half-finished product that needs a second pair of eyes. Is that something you do?",
      "Often, yes. The Seasonal Alignment case study on this site started exactly that way: a "
      "nearly finished 130-page planner that needed someone to find the visual thread holding it "
      "together. I like that kind of project."),
     ("How do we start?",
-     "Send a note through the contact form, email, or WhatsApp with a bit about the project — "
+     "Send a note through the contact form, email, or WhatsApp with a bit about the project, "
      "what it is, roughly where it stands, and what kind of help you're after. I'll get back to "
      "you and we'll take it from there."),
 ]
@@ -288,15 +288,15 @@ def work_row(item, show_desc=False):
   <span class="num">{item['num']}</span>
   <span class="title">{item['title']}</span>
   <span class="meta">{item['meta']}<span class="tags">{tags}</span>{desc_html}</span>
-  <span class="thumb"><img src="{thumb}" alt="" loading="lazy" width="190" height="130"></span>
+  <span class="thumb"><img src="{thumb}" alt="" loading="lazy" width="600" height="400"></span>
 </a>
 """
 
 def render_home():
     path = "/"
-    title = "Daniella Ley Suazo — Graphic &amp; Editorial Designer"
+    title = "Daniella Ley Suazo, Graphic &amp; Editorial Designer"
     desc = ("Daniella Ley Suazo is a graphic and editorial designer specializing in journals, "
-            "planners, guided workbooks and stationery — physical products people actually keep.")
+            "planners, guided workbooks and stationery. Physical products people actually keep.")
     jsonld = [person_jsonld(), {
         "@context": "https://schema.org", "@type": "WebSite",
         "name": SITE_NAME, "url": DOMAIN + "/"
@@ -310,7 +310,7 @@ def render_home():
   <div class="container">
     <p class="eyebrow">Graphic &amp; Editorial Designer</p>
     <h1>I design things people don't just look at.<br><span class="script">They live with.</span></h1>
-    <p class="lede">I'm Daniella — a graphic and editorial designer drawn to physical products
+    <p class="lede">I'm Daniella, a graphic and editorial designer drawn to physical products
     people actually use and keep: journals, planners, guided workbooks, stationery and other
     paper-based experiences.</p>
     <div class="cta-row">
@@ -329,7 +329,7 @@ def render_home():
         <p>I'm interested in the whole process, not just the final layout: research →
         concept → visual direction → structure → design → refinement → final physical
         product. I like starting with the idea and the world around it before jumping into
-        individual pages — research, references, mood and visual language are a big part of
+        individual pages. Research, references, mood and visual language are a big part of
         how I naturally work.</p>
       </div>
       <div>
@@ -340,14 +340,14 @@ def render_home():
         </div>
         <div style="margin-bottom:24px">
           <p class="eyebrow" style="margin-bottom:6px">Editorial &amp; Layout Design</p>
-          <p style="margin:0">Typography, hierarchy, grids, pacing and rhythm — especially on
+          <p style="margin:0">Typography, hierarchy, grids, pacing and rhythm, especially on
           longer projects where every page needs personality without losing the system.</p>
         </div>
         <div>
           <p class="eyebrow" style="margin-bottom:6px">Designing for Real Use</p>
           <p style="margin:0">Where someone will write, where their eye goes first, what
           happens when it's actually printed. A page can look beautiful and still be annoying
-          to use — I think about the second part too.</p>
+          to use, and I think about the second part too.</p>
         </div>
       </div>
     </div>
@@ -373,7 +373,7 @@ def render_home():
         <p class="eyebrow">How I Work</p>
         <h2>Research first.<br>Pretty things second.</h2>
         <p>My process moves through a few natural stages. I like establishing the visual
-        language early so the rest of the project has a clear direction — and for larger
+        language early so the rest of the project has a clear direction, and for larger
         editorial projects, I think in systems rather than designing every page as a
         separate piece. Consistent enough to feel whole. Loose enough for individual pages
         to have personality.</p>
@@ -395,7 +395,7 @@ def render_home():
         <p class="eyebrow">Before This</p>
         <h2>Seven years, 50,000+ customers, one very useful lesson</h2>
         <p>Before working independently, I co-founded and ran a stationery and planning
-        company in Peru — physical retail stores and an online shop, planners and journals
+        company in Peru, with physical retail stores and an online shop, planners and journals
         people came back to year after year. It gave me a practical understanding of the
         relationship between design, product and real people, which is still the thing I
         care about most.</p>
@@ -409,7 +409,7 @@ def render_home():
   <div class="container center">
     <p class="eyebrow">Say Hello</p>
     <h2>Have a paper product in mind?</h2>
-    <p class="lede" style="margin-left:auto;margin-right:auto">Send a note about the project —
+    <p class="lede" style="margin-left:auto;margin-right:auto">Send a note about the project,
     what it is, and roughly where it stands.</p>
     <div class="cta-row" style="justify-content:center">
       <a class="btn" href="/contact/">Get in touch</a>
@@ -425,7 +425,7 @@ def render_home():
 
 def render_work_index():
     path = "/work/"
-    title = "Work — Daniella Ley Suazo"
+    title = "Work, Daniella Ley Suazo"
     desc = ("A portfolio of journals, planners, guided workbooks and stationery collections "
             "designed by Daniella Ley Suazo, graphic and editorial designer.")
     jsonld = [breadcrumb_jsonld([("Home", "/"), ("Work", "/work/")])]
@@ -438,7 +438,7 @@ def render_work_index():
   <div class="container">
     <p class="eyebrow">Selected Work · 2022–2026</p>
     <h1>A few things I've made</h1>
-    <p class="lede">Journals, planners, guided workbooks and other paper-based experiences —
+    <p class="lede">Journals, planners, guided workbooks and other paper-based experiences,
     the kind of physical products people actually use and keep. Click into any project for
     the full story.</p>
   </div>
@@ -463,7 +463,7 @@ def render_case_study(i):
     slug = item["slug"]
     path = f"/work/{slug}/"
     plain_title = re.sub("&amp;", "&", item["title"])
-    title = f"{plain_title} — Daniella Ley Suazo"
+    title = f"{plain_title}, Daniella Ley Suazo"
     desc = item["desc"][:158].rsplit(" ", 1)[0] + "…"
     og_image = f"{DOMAIN}/images/work/{slug}/{item['cover']}.webp"
     jsonld = [
@@ -478,13 +478,13 @@ def render_case_study(i):
     roles_html = "".join(f"<li>{r}</li>" for r in item["roles"])
 
     cover_html = f"""<figure class="img-frame" style="margin-top:40px">
-      <img src="/images/work/{slug}/{item['cover']}.webp" alt="{plain_title} — cover" loading="eager" width="1800" height="1200">
+      <img src="/images/work/{slug}/{item['cover']}.webp" alt="{plain_title} cover" loading="eager" width="1800" height="1200">
     </figure>"""
 
     gallery_html = ""
     if item.get("images"):
         cols = "".join(
-            f'<figure class="img-frame gallery-img"><img src="/images/work/{slug}/{img}.webp" alt="{plain_title} — {cap}" loading="lazy"></figure>'
+            f'<figure class="img-frame gallery-img"><img src="/images/work/{slug}/{img}.webp" alt="{plain_title}, {cap}" loading="lazy"></figure>'
             for img, cap in item["images"]
         )
         cols_class = "grid-2" if len(item["images"]) <= 2 else "grid-3"
@@ -542,7 +542,7 @@ def render_case_study(i):
 
 def render_about():
     path = "/about/"
-    title = "About — Daniella Ley Suazo"
+    title = "About, Daniella Ley Suazo"
     desc = ("Graphic and editorial designer Daniella Ley Suazo on her background, process, and "
             "the seven years she spent building a stationery brand from the ground up.")
     jsonld = [person_jsonld(), breadcrumb_jsonld([("Home", "/"), ("About", "/about/")])]
@@ -556,7 +556,7 @@ def render_about():
       <p class="eyebrow">About</p>
       <h1>Daniella Ley Suazo</h1>
       <p class="lede">Graphic and editorial designer. Currently based wherever the family's
-      compass points next — remote work has never been the exception for me, it's the
+      compass points next. Remote work has never been the exception for me, it's the
       default.</p>
     </div>
     <figure class="img-frame">
@@ -572,7 +572,7 @@ def render_about():
       understand, or do?</p>
       <div>
         <p class="eyebrow">How I Think About Design</p>
-        <p>I'm very curious by nature. I like researching before designing — asking
+        <p>I'm very curious by nature. I like researching before designing, asking
         questions, looking at references, understanding the context, figuring out what makes
         an idea interesting before deciding how it should look. I don't always want to start
         with &ldquo;What should this page look like?&rdquo; I usually want to start with what's
@@ -595,7 +595,7 @@ def render_about():
       customers around the brand, with several physical retail locations as well as our
       online business.</p>
       <p>That experience shaped the way I think about design. I wasn't only designing
-      something that needed to look good — I was designing something that had to be
+      something that needed to look good. I was designing something that had to be
       manufactured, printed, packaged, sold, used, and hopefully loved enough for someone to
       keep coming back to it. It gave me a very practical understanding of the relationship
       between design, product and real people.</p>
@@ -617,13 +617,13 @@ def render_about():
     <div class="grid-2">
       <p>I like establishing the visual language early so the rest of the project has a
       clear direction. For larger editorial projects, I think in systems rather than
-      designing every page as a completely separate piece — that helps create consistency
+      designing every page as a completely separate piece, which helps create consistency
       while still allowing individual pages to have personality.</p>
       <div>
         <p class="eyebrow" style="margin-bottom:8px">On Details</p>
         <p>I'm quite obsessive about them. Probably more than is strictly necessary. A tiny
         alignment issue, inconsistent spacing, or something that feels slightly &ldquo;off&rdquo;
-        can bother me until I fix it. In editorial design, that obsession is useful — small
+        can bother me until I fix it. In editorial design, that obsession is useful, because small
         inconsistencies multiply quickly across a 100-page product.</p>
       </div>
     </div>
@@ -635,7 +635,7 @@ def render_about():
     <div class="grid-2">
       <div>
         <p class="eyebrow">Tools</p>
-        <p style="margin-top:10px">Adobe InDesign, Illustrator and Photoshop — I'm
+        <p style="margin-top:10px">Adobe InDesign, Illustrator and Photoshop. I'm
         particularly comfortable with InDesign for editorial, journal, planner and print
         projects. Canva, when a project calls for it. And AI tools as part of my creative and
         organizational workflow, mainly to research, explore ideas, structure information and
@@ -672,9 +672,9 @@ def render_about():
 
 def render_faq():
     path = "/faq/"
-    title = "FAQ — Daniella Ley Suazo"
+    title = "FAQ, Daniella Ley Suazo"
     desc = ("Answers to common questions about working with editorial designer Daniella Ley "
-            "Suazo — process, tools, scope and how to get started.")
+            "Suazo: process, tools, scope and how to get started.")
     faqpage = {
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [
@@ -722,7 +722,7 @@ def render_faq():
 
 def render_contact():
     path = "/contact/"
-    title = "Contact — Daniella Ley Suazo"
+    title = "Contact, Daniella Ley Suazo"
     desc = "Get in touch with graphic and editorial designer Daniella Ley Suazo by form, email or WhatsApp."
     jsonld = [breadcrumb_jsonld([("Home", "/"), ("Contact", "/contact/")]), {
         "@context": "https://schema.org", "@type": "ContactPage", "url": DOMAIN + path,
@@ -735,7 +735,7 @@ def render_contact():
   <div class="container">
     <p class="eyebrow">Get in Touch</p>
     <h1>Let's talk about your project</h1>
-    <p class="lede">Tell me a bit about what you're working on — a form, an email, or a
+    <p class="lede">Tell me a bit about what you're working on. A form, an email, or a
     WhatsApp message all reach me. I try to reply within a couple of days.</p>
   </div>
 </section>
@@ -770,7 +770,7 @@ def render_contact():
           <a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">+31 6 17 26 21 28</span></a>
         </div>
         <hr class="hair" style="margin:26px 0">
-        <p class="small-print">Based across time zones, and used to it — happy to work with
+        <p class="small-print">Based across time zones, and used to it, and happy to work with
         people anywhere. If you'd rather skip the form, email or WhatsApp work just as well.</p>
       </div>
     </div>
@@ -784,7 +784,7 @@ def render_contact():
 
 def render_404():
     path = "/404.html"
-    title = "Page not found — Daniella Ley Suazo"
+    title = "Page not found, Daniella Ley Suazo"
     desc = "The page you're looking for doesn't exist."
     html = head(title, desc, "/404", noindex=True) + "<body>"
     html += nav("")
@@ -842,7 +842,7 @@ def render_js():
       });
       if (!res.ok) throw new Error('bad response');
       status.className = 'form-status ok';
-      status.textContent = "Thanks — that's on its way. I'll get back to you soon.";
+      status.textContent = "Thanks, that's on its way. I'll get back to you soon.";
       form.reset();
     } catch (err) {
       status.className = 'form-status err';
