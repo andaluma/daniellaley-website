@@ -196,7 +196,7 @@ hr.hair { border: none; border-top: 1px solid var(--line); margin: 0; }
 .work-index { border-top: 1px solid var(--line); }
 .work-row {
   display: grid;
-  grid-template-columns: 60px 1.05fr 0.9fr 240px;
+  grid-template-columns: 60px 1fr 0.85fr 300px;
   gap: 28px;
   align-items: center;
   padding: 26px 0;
@@ -209,18 +209,32 @@ hr.hair { border: none; border-top: 1px solid var(--line); margin: 0; }
 .work-row .title { font-family: var(--script); font-size: clamp(28px, 3.6vw, 40px); }
 .work-row .meta { color: var(--ink-soft); font-size: 15px; }
 .work-row .meta .tags { display: block; margin-top: 4px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); }
+/* The cluster: a few real photos overlapped and tilted, with a shadow so
+   they sit on the page instead of reading as a flat pasted-in rectangle.
+   The source images vary a lot in aspect ratio (some portrait, some wide),
+   which is exactly why a single shared frame looked wrong. */
 .work-row .thumb {
   width: 100%; aspect-ratio: 3 / 2;
-  border-radius: 2px; overflow: hidden;
-  background: transparent;
+  background: transparent; overflow: visible;
 }
-/* contain, not cover: the source covers vary in aspect ratio (some are
-   portrait), and cropping them to a landscape box cut the artwork badly.
-   This shows each cover whole, with the row height staying consistent. */
-.work-row .thumb img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.work-row .stack { position: relative; display: block; width: 100%; height: 100%; }
+.work-row .stack img {
+  position: absolute; display: block;
+  object-fit: cover; border-radius: 2px;
+  background: var(--paper-card);
+  box-shadow: 0 6px 18px rgba(43,38,32,0.16), 0 1px 3px rgba(43,38,32,0.10);
+}
+.work-row .stack img.s3 { width: 46%; height: 68%; left: 0;   top: 18%; transform: rotate(-6deg); }
+.work-row .stack img.s2 { width: 46%; height: 68%; left: 26%; top: 6%;  transform: rotate(3deg); }
+.work-row .stack img.s1 { width: 50%; height: 74%; left: 50%; top: 16%; transform: rotate(-2deg); }
+
+/* Two-image projects get a wider pair rather than a gap where s3 would be. */
+.work-row .stack.st2 img.s2 { width: 52%; height: 72%; left: 4%;  top: 12%; transform: rotate(-5deg); }
+.work-row .stack.st2 img.s1 { width: 54%; height: 76%; left: 42%; top: 14%; transform: rotate(3deg); }
+
 .work-row:hover .title { color: var(--terracotta-deep); }
 @media (max-width: 900px) {
-  .work-row { grid-template-columns: 60px 1fr 200px; gap: 20px; }
+  .work-row { grid-template-columns: 60px 1fr 240px; gap: 20px; }
   .work-row .meta { grid-column: 2; }
 }
 @media (max-width: 700px) {

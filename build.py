@@ -281,14 +281,32 @@ FAQS = [
 # ---------------------------------------------------------------- page renderers
 
 def work_row(item, show_desc=False):
-    thumb = f'/images/work/{item["slug"]}/{item["cover"]}.webp'
+    base = f'/images/work/{item["slug"]}'
+
+    # The work list shows a small overlapping cluster of real photos rather
+    # than one flat thumbnail: cover first, then up to two interior shots.
+    # Projects that only have two images get a two-card cluster instead.
+    names, seen = [], set()
+    for n in [item["cover"]] + [img for img, _cap in item["images"]]:
+        if n not in seen:
+            seen.add(n)
+            names.append(n)
+        if len(names) == 3:
+            break
+
+    # Painted back to front so the cover ends up on top.
+    layers = "".join(
+        f'<img class="s{len(names) - i}" src="{base}/{n}.webp" alt="" loading="lazy">'
+        for i, n in enumerate(reversed(names))
+    )
+
     tags = " · ".join(item["tags"])
     desc_html = f'<p style="margin-top:10px;max-width:52ch">{item["desc"]}</p>' if show_desc else ""
     return f"""<a class="work-row" href="/work/{item['slug']}/">
   <span class="num">{item['num']}</span>
   <span class="title">{item['title']}</span>
   <span class="meta">{item['meta']}<span class="tags">{tags}</span>{desc_html}</span>
-  <span class="thumb"><img src="{thumb}" alt="" loading="lazy" width="600" height="400"></span>
+  <span class="thumb"><span class="stack st{len(names)}">{layers}</span></span>
 </a>
 """
 
