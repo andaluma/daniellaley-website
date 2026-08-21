@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daniellaley.com/sitemap.xml

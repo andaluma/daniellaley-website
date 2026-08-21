@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "daniellaley",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-08-20",
+
+  // Serves everything in public/ (HTML, CSS, JS, images) at the edge.
+  // Requests that don't match a static file fall through to the Worker
+  // in worker/index.js (used for POST /api/contact).
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+
+  // Points daniellaley.com (and www) at this Worker once the domain's
+  // DNS is proxied through Cloudflare. Run `wrangler deploy` after this
+  // is uncommented/verified to create the Custom Domain automatically.
+  "routes": [
+    { "pattern": "daniellaley.com", "custom_domain": true },
+    { "pattern": "www.daniellaley.com", "custom_domain": true }
+  ],
+
+  // Lets the Worker send the contact-form email via Cloudflare's native
+  // Email Service. Requires Email Service to be enabled for the zone and
+  // "website@daniellaley.com" (or your chosen from-address) to be a
+  // verified sender — see LAUNCH.md. Safe to leave in even before that
+  // setup is done; the contact form just won't send until it's ready.
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}
