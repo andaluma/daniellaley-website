@@ -51,3 +51,12 @@ python3 -m http.server 8080 --directory public
 then open `http://localhost:8080`. (This previews the static pages
 only — the `/api/contact` endpoint needs the actual Worker, which only
 runs once deployed or via `npx wrangler dev`.)
+
+## Book link (Dec 2026)
+
+The home page shows two "doors" at the top: the book *Una maleta llena de
+diciembre* (https://unamaleta.daniellaley.com, its own site in
+`andaluma/andaluma-sites`) and this portfolio. They are added by the Worker
+(`CHOOSER` in `worker/index.js`, via HTMLRewriter; `run_worker_first: ["/"]` so the
+Worker sees the home page). `/maleta` is a short link that redirects to the
+book site. Pushing to `main` deploys through Cloudflare Workers Builds.
