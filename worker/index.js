@@ -133,9 +133,17 @@ export default {
     }
 
     // everything else: serve the static site
-    if (url.pathname === "/maleta" || url.pathname === "/maleta/") {
-      return Response.redirect(BOOK_URL + "?utm_source=daniellaley&utm_medium=shortlink" , 302);
-    }
+    // Short links for the book: one per channel, so visits show where people came from.
+    const SHORT = {
+      maleta: "daniellaley&utm_medium=shortlink",
+      ig: "unamaletallena&utm_medium=instagram",
+      vb: "vivebonitoblog&utm_medium=instagram",
+      dl: "daniellaley-ig&utm_medium=instagram",
+      academy: "vivebonitoacademy&utm_medium=instagram",
+      mail: "brevo&utm_medium=email",
+    };
+    const short = url.pathname.replace(/^\/|\/$/g, "");
+    if (SHORT[short]) return Response.redirect(BOOK_URL + "?utm_source=" + SHORT[short], 302);
 
     const res = await env.ASSETS.fetch(request);
     if (url.pathname === "/" && (res.headers.get("content-type") || "").includes("text/html")) {
