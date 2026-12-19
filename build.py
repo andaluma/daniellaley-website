@@ -167,7 +167,8 @@ WORK = [
         cover="cover", images=[("spread", "Night 1, «El misterio del panetón»: opening spread"),
                                  ("illustrations", "Illustrations from three of the twelve nights")],
         links=[("Visit the book (Español)", "https://unamaleta.daniellaley.com/?utm_source=daniellaley&amp;utm_medium=portfolio"),
-               ("English edition", "https://unamaleta.daniellaley.com/en?utm_source=daniellaley&amp;utm_medium=portfolio")],
+               ("English edition", "https://unamaleta.daniellaley.com/en?utm_source=daniellaley&amp;utm_medium=portfolio"),
+               ("On Amazon (print &amp; Kindle)", "https://www.amazon.es/dp/6120337261")],
     ),
     dict(
         slug="wonder-and-wander", num="02", title="Wonder &amp; Wander",
