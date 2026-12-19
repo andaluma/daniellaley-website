@@ -148,7 +148,29 @@ def process_strip():
 
 WORK = [
     dict(
-        slug="wonder-and-wander", num="01", title="Wonder &amp; Wander",
+        slug="una-maleta-llena-de-diciembre", num="01", title="Una maleta llena de diciembre",
+        eyebrow="Portfolio · Author, Illustrator &amp; Self-Publisher", tags=["Personal", "Bilingual", "Self-Published"],
+        meta="My own illustrated children's book, from first idea to print, digital and Kindle",
+        desc=("Twelve stories of a Peruvian Christmas, written for my own children, who know many "
+              "Christmases but not so much mine. I wrote the texts, directed the illustrations, "
+              "designed every page and published the book myself: a first printed edition in Peru, "
+              "a digital edition with its own online reader, a Kindle edition, and an English "
+              "translation, <i>A Suitcase Full of December</i>, for families with Peruvian roots "
+              "anywhere in the world."),
+        extra=("This project brought together everything I do for clients, on my own book: concept, "
+               "voice, illustration direction, an editorial system for 80 pages, print production, "
+               "and the less visible part of publishing: digital and Kindle editions, a bilingual "
+               "edition, an online shop and direct sales. It is also proof of what I can build for "
+               "other authors who want to publish their own book."),
+        roles=["Writing &amp; Concept", "Illustration Direction", "Editorial Design",
+               "Print Production", "Digital, Kindle &amp; Bilingual Editions", "Self-Publishing &amp; Launch"],
+        cover="cover", images=[("spread", "Night 1, «El misterio del panetón»: opening spread"),
+                                 ("illustrations", "Illustrations from three of the twelve nights")],
+        links=[("Visit the book (Español)", "https://unamaleta.daniellaley.com/?utm_source=daniellaley&amp;utm_medium=portfolio"),
+               ("English edition", "https://unamaleta.daniellaley.com/en?utm_source=daniellaley&amp;utm_medium=portfolio")],
+    ),
+    dict(
+        slug="wonder-and-wander", num="02", title="Wonder &amp; Wander",
         eyebrow="Portfolio · Nature Journal", tags=["Curious", "Keepsake", "Nature-Led"],
         meta="Keepsake nature journal for young explorers",
         desc=("A keepsake nature journal designed to help children document their outdoor "
@@ -165,7 +187,7 @@ WORK = [
                                  ("stickers", "Companion sticker sheet")],
     ),
     dict(
-        slug="seasonal-alignment", num="02", title="Seasonal Alignment",
+        slug="seasonal-alignment", num="03", title="Seasonal Alignment",
         eyebrow="Portfolio · Guided Journal", tags=["Intentional", "Refined", "Inviting"],
         meta="130+ page wellness planner, refined into one visual system",
         desc=("What started as a nearly finished 130+ page wellness planner became an exercise "
@@ -179,7 +201,7 @@ WORK = [
         before_after=("before", "after"),
     ),
     dict(
-        slug="great-year", num="03", title="Great Year",
+        slug="great-year", num="04", title="Great Year",
         eyebrow="Portfolio · Planner Collection", tags=["Fresh", "Joyful", "Intentional"],
         meta="Annual planner collection &amp; coordinating lifestyle goods",
         desc=("An annual planner collection designed to turn planning into a meaningful pause "
@@ -195,7 +217,7 @@ WORK = [
                                    ("monthly", "Monthly spread, open")],
     ),
     dict(
-        slug="mi-nuevo-yo", num="04", title="Mi Nuevo Yo",
+        slug="mi-nuevo-yo", num="05", title="Mi Nuevo Yo",
         eyebrow="Portfolio · Wellness Journal", tags=["Soft", "Intentional", "Serene"],
         meta="A quiet, gradient-soft self-care journal",
         desc=("This wellness journal was created to encourage slow, intentional moments of "
@@ -208,7 +230,7 @@ WORK = [
         cover="cover", images=[("interior", "Daily intention-setting spread")],
     ),
     dict(
-        slug="silvestra", num="05", title="Silvestra",
+        slug="silvestra", num="06", title="Silvestra",
         eyebrow="Portfolio · Stationery Collection", tags=["Delicate", "Natural", "Elegant"],
         meta="Wildflower-inspired stationery &amp; desk styling",
         desc=("The goal was to design a stationery collection inspired by the beauty of wild "
@@ -227,7 +249,7 @@ WORK = [
                                   ("pouch", "Coordinating pouch")],
     ),
     dict(
-        slug="traveling-village", num="06", title="Traveling Village",
+        slug="traveling-village", num="07", title="Traveling Village",
         eyebrow="Portfolio · Travel Journal", tags=["Curious", "Nostalgic", "Adventurous"],
         meta="A visual companion for documenting journeys",
         desc=("This travel journal was designed as a visual companion for documenting journeys, "
@@ -360,6 +382,12 @@ def render_home():
           <p class="eyebrow" style="margin-bottom:6px">Editorial &amp; Layout Design</p>
           <p style="margin:0">Typography, hierarchy, grids, pacing and rhythm, especially on
           longer projects where every page needs personality without losing the system.</p>
+        </div>
+        <div style="margin-bottom:24px">
+          <p class="eyebrow" style="margin-bottom:6px">Author &amp; Self-Publishing</p>
+          <p style="margin:0">I wrote, illustrated and self-published my own children's book,
+          in print, digital, Kindle and English. I know the whole road from manuscript to a
+          book in readers' hands, and I can walk it with other authors.</p>
         </div>
         <div>
           <p class="eyebrow" style="margin-bottom:6px">Designing for Real Use</p>
@@ -526,6 +554,11 @@ def render_case_study(i):
     if item.get("extra"):
         extra_html = f'<section><div class="container"><p class="pull" style="max-width:42ch">{item["extra"]}</p></div></section>'
 
+    links_html = ""
+    if item.get("links"):
+        btns = "".join(f'<a class="btn" href="{u}" style="margin:0 12px 12px 0">{l}</a>' for l, u in item["links"])
+        links_html = f'<section><div class="container"><div class="cta-row">{btns}</div></div></section>'
+
     html = head(title, desc, path, og_image=og_image, jsonld=jsonld) + "<body>"
     html += '<a class="skip-link" href="#main">Skip to content</a>'
     html += nav("/work/")
@@ -545,6 +578,7 @@ def render_case_study(i):
 {gallery_html}
 {before_after_html}
 {extra_html}
+{links_html}
 <nav class="case-nav">
   <div class="container" style="display:flex;justify-content:space-between;width:100%">
     <a href="/work/{prev_item['slug']}/">← {re.sub("&amp;","&",prev_item['title'])}</a>

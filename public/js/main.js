@@ -18,7 +18,7 @@
       });
       if (!res.ok) throw new Error('bad response');
       status.className = 'form-status ok';
-      status.textContent = "Thanks — that's on its way. I'll get back to you soon.";
+      status.textContent = "Thanks, that's on its way. I'll get back to you soon.";
       form.reset();
     } catch (err) {
       status.className = 'form-status err';
