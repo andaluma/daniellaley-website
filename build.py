@@ -190,7 +190,75 @@ WORK = [
                ("Kindle &amp; hardcover on Amazon", "https://a.co/d/0dXbIebA")],
     ),
     dict(
-        slug="wonder-and-wander", num="02", title="Wonder &amp; Wander",
+        slug="orbit", num="02", title="Orbit",
+        eyebrow="Portfolio · Ten-Year Journal", tags=["Celestial", "Graphic", "Keepsake"],
+        meta="A ten-year birthday journal in navy cloth and two foils",
+        desc=("Orbit is a journal you come back to every year for ten years. The client, a designer "
+              "herself, arrived with a clear brief and a first idea for the cover. I built the visual "
+              "system, drew the illustrations as vectors from scratch, and designed the book from cover "
+              "to closing page."),
+        roles=["Visual Identity", "Editorial Design", "Vector Illustration", "Cover Design",
+               "Print Production"],
+        cover="orbit-cover", images=[("orbit-full-circle", "the opening spread"), ("orbit-foil-1", "foil on cloth")],
+        sections=[
+            dict(images=[[("orbit-full-circle", "Full Circle, the opening spread of the decade")]]),
+            dict(heading="Illustrations that start with the question",
+                 text=("Each year has 32 prompts. I didn’t want drawings that only filled the space, so "
+                       "the symbols come from what each prompt is asking. It took a few rounds to find the "
+                       "style. Once we had it, it set the direction for everything else: the dividers that "
+                       "run across two pages, the writing spaces, even the line in the footer."),
+                 images=[[("orbit-prompts", "a prompt spread from Orbit One")],
+                         [("orbit-detail-circle", "detail of the Full Circle illustration"),
+                          ("orbit-detail-oval", "detail of an illustrated writing space with sun and moon")]]),
+            dict(heading="From page to foil",
+                 text=("The cover takes that same language to navy cloth with two foils, gold and blue. Foil "
+                       "on cloth has its own rules. Lines had to be thicker, and the two colors needed space "
+                       "between them so they wouldn’t overlap. I redrew the artwork around those limits. "
+                       "When the sample book arrived, we made one last adjustment to the lines where the "
+                       "foils met."),
+                 images=[[("orbit-foil-1", "gold and blue foil on the navy cloth sample"),
+                          ("orbit-foil-2", "the cloth cover sample seen at an angle")]]),
+            dict(heading="Around the book",
+                 text=("The same system carries over to the pieces that go with it: an invitation to your "
+                       "first Orbit, and a guide for the Scribe, the person who asks the questions and "
+                       "writes down the answers."),
+                 images=[[("orbit-guide-invitation", "the Scribe’s guide and both sides of the invitation")]]),
+        ],
+        extra="“So easy to work with and so talented.”<br><small>Skylark, Prodigal Sun</small>",
+    ),
+    dict(
+        slug="find-yourself-again", num="03", title="Find Yourself Again",
+        eyebrow="Portfolio · Guided Workbook", tags=["Calm", "Editorial", "Reflective"],
+        meta="A seven-day guided reflection, in print and fillable PDF",
+        desc=("A seven-day guided reflection for Sage &amp; Science Collective. The client wanted it to "
+              "feel closer to an independent wellness publication than a Canva template. The challenge "
+              "was to keep it calm and still make you want to pick up a pen."),
+        roles=["Visual Direction", "Editorial Design", "Cover Design", "Print &amp; Interactive PDF"],
+        cover="fya-cover", images=[("fya-notice", "Day One"), ("fya-interactive", "the fillable PDF")],
+        sections=[
+            dict(heading="Pages that look like what they ask",
+                 text=("A page that explains something shouldn’t look like one that asks you to stop and "
+                       "think. I gave each type of content its own treatment, so you know where you are in "
+                       "the week before you read a word. Some prompts have lines. Others have an open "
+                       "frame."),
+                 images=[[("fya-notice", "Day One: the reading page and its reflection page")]]),
+            dict(heading="Type, sage and room to write",
+                 text=("Olive sage carries the book. Most of the character comes from the type: changes in "
+                       "weight, scale and italics. Full-color pages and photographs appear only at a few "
+                       "points, as pauses. When some reflections felt tight, we added pages instead of "
+                       "cutting questions."),
+                 images=[[("fya-detail-notice", "detail of the typography on Day One"),
+                          ("fya-detail-permission", "detail of a framed prompt")]]),
+            dict(heading="On paper or on screen",
+                 text=("There’s a version to print and write on, and a fillable one for people who’d "
+                       "rather type their answers."),
+                 images=[[("fya-interactive", "a page of the fillable PDF on a tablet")]]),
+        ],
+        extra=("“You’ve done a lovely job capturing the vision for Sage &amp; Science "
+               "Collective.”<br><small>Reina, Sage &amp; Science Collective</small>"),
+    ),
+    dict(
+        slug="wonder-and-wander", num="04", title="Wonder &amp; Wander",
         eyebrow="Portfolio · Nature Journal", tags=["Curious", "Keepsake", "Nature-Led"],
         meta="Keepsake nature journal for young explorers",
         desc=("A keepsake nature journal designed to help children document their outdoor "
@@ -207,7 +275,7 @@ WORK = [
                                  ("stickers", "Companion sticker sheet")],
     ),
     dict(
-        slug="seasonal-alignment", num="03", title="Seasonal Alignment",
+        slug="seasonal-alignment", num="05", title="Seasonal Alignment",
         eyebrow="Portfolio · Guided Journal", tags=["Intentional", "Refined", "Inviting"],
         meta="130+ page wellness planner, refined into one visual system",
         desc=("What started as a nearly finished 130+ page wellness planner became an exercise "
@@ -221,7 +289,7 @@ WORK = [
         before_after=("before", "after"),
     ),
     dict(
-        slug="great-year", num="04", title="Great Year",
+        slug="great-year", num="06", title="Great Year",
         eyebrow="Portfolio · Planner Collection", tags=["Fresh", "Joyful", "Intentional"],
         meta="Annual planner collection &amp; coordinating lifestyle goods",
         desc=("An annual planner collection designed to turn planning into a meaningful pause "
@@ -237,7 +305,7 @@ WORK = [
                                    ("monthly", "Monthly spread, open")],
     ),
     dict(
-        slug="mi-nuevo-yo", num="05", title="Mi Nuevo Yo",
+        slug="mi-nuevo-yo", num="07", title="Mi Nuevo Yo",
         eyebrow="Portfolio · Wellness Journal", tags=["Soft", "Intentional", "Serene"],
         meta="A quiet, gradient-soft self-care journal",
         desc=("This wellness journal was created to encourage slow, intentional moments of "
@@ -250,7 +318,7 @@ WORK = [
         cover="cover", images=[("interior", "Daily intention-setting spread")],
     ),
     dict(
-        slug="silvestra", num="06", title="Silvestra",
+        slug="silvestra", num="08", title="Silvestra",
         eyebrow="Portfolio · Stationery Collection", tags=["Delicate", "Natural", "Elegant"],
         meta="Wildflower-inspired stationery &amp; desk styling",
         desc=("The goal was to design a stationery collection inspired by the beauty of wild "
@@ -269,7 +337,7 @@ WORK = [
                                   ("pouch", "Coordinating pouch")],
     ),
     dict(
-        slug="traveling-village", num="07", title="Traveling Village",
+        slug="traveling-village", num="09", title="Traveling Village",
         eyebrow="Portfolio · Travel Journal", tags=["Curious", "Nostalgic", "Adventurous"],
         meta="A visual companion for documenting journeys",
         desc=("This travel journal was designed as a visual companion for documenting journeys, "
