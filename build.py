@@ -185,7 +185,9 @@ WORK = [
         ],
         links=[("Visit the book (Español)", "https://unamaleta.daniellaley.com/?utm_source=daniellaley&amp;utm_medium=portfolio"),
                ("English edition", "https://unamaleta.daniellaley.com/en?utm_source=daniellaley&amp;utm_medium=portfolio"),
-               ("On Amazon (print &amp; Kindle)", "https://www.amazon.es/dp/6120337261")],
+               # Amazon still lists the formats on two pages; go back to one button once KDP merges them.
+               ("Paperback on Amazon", "https://a.co/d/03by8Tnz"),
+               ("Kindle &amp; hardcover on Amazon", "https://a.co/d/0dXbIebA")],
     ),
     dict(
         slug="wonder-and-wander", num="02", title="Wonder &amp; Wander",
