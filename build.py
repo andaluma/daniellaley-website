@@ -149,23 +149,40 @@ def process_strip():
 WORK = [
     dict(
         slug="una-maleta-llena-de-diciembre", num="01", title="Una maleta llena de diciembre",
-        eyebrow="Portfolio · Author, Illustrator &amp; Self-Publisher", tags=["Personal", "Bilingual", "Self-Published"],
+        eyebrow="Portfolio · Author, Art Director &amp; Self-Publisher", tags=["Personal", "Bilingual", "Read-Aloud"],
         meta="My own illustrated children's book, from first idea to print, digital and Kindle",
-        desc=("Twelve stories of a Peruvian Christmas, written for my own children, who know many "
-              "Christmases but not so much mine. I wrote the texts, directed the illustrations, "
-              "designed every page and published the book myself: a first printed edition in Peru, "
-              "a digital edition with its own online reader, a Kindle edition, and an English "
-              "translation, <i>A Suitcase Full of December</i>, for families with Peruvian roots "
-              "anywhere in the world."),
-        extra=("This project brought together everything I do for clients, on my own book: concept, "
-               "voice, illustration direction, an editorial system for 80 pages, print production, "
-               "and the less visible part of publishing: digital and Kindle editions, a bilingual "
-               "edition, an online shop and direct sales. It is also proof of what I can build for "
-               "other authors who want to publish their own book."),
+        desc=("Twelve stories of a Peruvian Christmas, one for each night, to read aloud. I wrote it "
+              "for my children, who know many Christmases but not so much mine. This time I was also "
+              "the client, and I had one request: it couldn't be another book with a few "
+              "illustrations dropped in."),
         roles=["Writing &amp; Concept", "Illustration Direction", "Editorial Design",
-               "Print Production", "Digital, Kindle &amp; Bilingual Editions", "Self-Publishing &amp; Launch"],
-        cover="cover", images=[("spread", "Night 1, «El misterio del panetón»: opening spread"),
-                                 ("illustrations", "Illustrations from three of the twelve nights")],
+               "Print Production", "Self-Publishing"],
+        cover="maleta-tapa", images=[("maleta-apertura", "Night 1, «El misterio del panetón»: opening spread"),
+                                     ("maleta-tamales", "Night 7: the family making tamales")],
+        # Long-form case study: text blocks, each followed by its images.
+        # Image rows: one tuple = full width, two tuples = side by side.
+        sections=[
+            dict(images=[[("maleta-apertura", "Night 1, «El misterio del panetón»: opening spread"),
+                          ("maleta-detalle-apertura", "detail of the panetón with a hand-shaped hole")]]),
+            dict(heading="One night, three kinds of reading",
+                 text=("Every night has a story, a fact and an activity to do together. The layout had to "
+                       "separate them without breaking the mood, so whoever is reading aloud knows where the "
+                       "story ends and the conversation starts. Facts and activities sit on what looks like a "
+                       "loose stack of paper, with handwritten titles, so they feel like something you can "
+                       "pick up and use."),
+                 images=[[("maleta-historia-actividad", "the end of a story facing its fact and activity page")]]),
+            dict(heading="Letting the story set the size",
+                 text=("The twelve nights aren't the same length. I planned the 80 pages as a whole and gave "
+                       "each illustration its size based on its weight in the story and what the page needed. "
+                       "Some take a full page. Others sit quietly beside the text."),
+                 images=[[("maleta-tamanos", "three spreads from Night 9 with illustrations of different sizes")],
+                         [("maleta-tamales", "Night 7: the family making tamales"),
+                          ("maleta-detalle-tamales", "detail of the tamales table")],
+                         [("maleta-nacimiento", "Night 5: a nativity scene running across the spread")]]),
+            dict(heading="The rest of the road",
+                 text=("I directed the illustrations, made with AI tools, and took the book through print, "
+                       "Kindle and an English edition, <i>A Suitcase Full of December</i>.")),
+        ],
         links=[("Visit the book (Español)", "https://unamaleta.daniellaley.com/?utm_source=daniellaley&amp;utm_medium=portfolio"),
                ("English edition", "https://unamaleta.daniellaley.com/en?utm_source=daniellaley&amp;utm_medium=portfolio"),
                ("On Amazon (print &amp; Kindle)", "https://www.amazon.es/dp/6120337261")],
@@ -350,10 +367,9 @@ def render_home():
 <section class="hero">
   <div class="container">
     <p class="eyebrow">Graphic &amp; Editorial Designer</p>
-    <h1>I design things people don't just look at.<br><span class="script">They live with.</span></h1>
-    <p class="lede">I'm Daniella, a graphic and editorial designer drawn to physical products
-    people actually use and keep: journals, planners, guided workbooks, stationery and other
-    paper-based experiences.</p>
+    <h1>I design things you'll want to keep.<br><span class="script">And actually use.</span></h1>
+    <p class="lede">I'm Daniella, an editorial designer. I make guided journals, stationery,
+    books and other paper-based experiences.</p>
     <div class="cta-row">
       <a class="btn" href="/work/">See the work</a>
       <a class="link-arrow" href="/contact/">Get in touch →</a>
@@ -386,7 +402,7 @@ def render_home():
         </div>
         <div style="margin-bottom:24px">
           <p class="eyebrow" style="margin-bottom:6px">Author &amp; Self-Publishing</p>
-          <p style="margin:0">I wrote, illustrated and self-published my own children's book,
+          <p style="margin:0">I wrote, art directed and self-published my own children's book,
           in print, digital, Kindle and English. I know the whole road from manuscript to a
           book in readers' hands, and I can walk it with other authors.</p>
         </div>
@@ -418,7 +434,7 @@ def render_home():
     <div class="grid-2" style="align-items:center">
       <div>
         <p class="eyebrow">How I Work</p>
-        <h2>Research first.<br>Pretty things second.</h2>
+        <h2>First the excitement.<br><span class="script">Then the margins.</span></h2>
         <p>My process moves through a few natural stages. I like establishing the visual
         language early so the rest of the project has a clear direction, and for larger
         editorial projects, I think in systems rather than designing every page as a
@@ -485,9 +501,8 @@ def render_work_index():
   <div class="container">
     <p class="eyebrow">Selected Work · 2022–2026</p>
     <h1>A few things I've made</h1>
-    <p class="lede">Journals, planners, guided workbooks and other paper-based experiences,
-    the kind of physical products people actually use and keep. Click into any project for
-    the full story.</p>
+    <p class="lede">Journals, planners, workbooks and a book of my own. Click into any
+    project for the full story.</p>
   </div>
 </section>
 <section style="padding-top:8px">
@@ -501,6 +516,23 @@ def render_work_index():
 """
     html += footer()
     write("work/index.html", html)
+
+
+def case_sections(item, slug, plain_title):
+    out = ""
+    for sec in item["sections"]:
+        text = ""
+        if sec.get("heading"):
+            text = (f'<div class="case-text"><h2>{sec["heading"]}</h2>'
+                    f'<p>{sec["text"]}</p></div>')
+        rows = ""
+        for row in sec.get("images", []):
+            figs = "".join(
+                f'<figure class="img-frame"><img src="/images/work/{slug}/{img}.webp" alt="{plain_title}, {cap}" loading="lazy"></figure>'
+                for img, cap in row)
+            rows += f'<div class="case-row{" two" if len(row) == 2 else ""}">{figs}</div>'
+        out += f'<section class="case-section"><div class="container">{text}{rows}</div></section>\n'
+    return out
 
 
 def render_case_study(i):
@@ -529,7 +561,9 @@ def render_case_study(i):
     </figure>"""
 
     gallery_html = ""
-    if item.get("images"):
+    if item.get("sections"):
+        gallery_html = case_sections(item, slug, plain_title)
+    elif item.get("images"):
         cols = "".join(
             f'<figure class="img-frame gallery-img"><img src="/images/work/{slug}/{img}.webp" alt="{plain_title}, {cap}" loading="lazy"></figure>'
             for img, cap in item["images"]
@@ -712,8 +746,8 @@ def render_about():
 
 <section class="alt center">
   <div class="container">
-    <p class="pull" style="margin:0 auto 24px;max-width:30ch">I design things people don't
-    just look at. They live with.</p>
+    <p class="pull" style="margin:0 auto 24px;max-width:30ch">I design things you'll
+    want to keep. And actually use.</p>
     <a class="btn" href="/contact/">Get in touch</a>
   </div>
 </section>
