@@ -224,7 +224,6 @@ WORK = [
                        "writes down the answers."),
                  images=[[("orbit-guide-invitation", "the Scribe’s guide and both sides of the invitation")]]),
         ],
-        extra="“So easy to work with and so talented.”<br><small>Skylark, Prodigal Sun</small>",
     ),
     dict(
         slug="find-yourself-again", num="03", title="Find Yourself Again",
